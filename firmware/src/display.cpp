@@ -69,7 +69,8 @@ void drawTestPattern() {
     screen.drawString("Top-left text. Each bar should match its label.", 12, 44);
 
     const char* names[] = {"RED", "GREEN", "BLUE", "WHITE"};
-    const uint32_t colors[] = {TFT_RED, TFT_GREEN, TFT_BLUE, TFT_WHITE};
+    // uint16_t matters: LovyanGFX reads uint32_t as 24-bit color, not RGB565.
+    const uint16_t colors[] = {TFT_RED, TFT_GREEN, TFT_BLUE, TFT_WHITE};
     screen.setTextSize(2);
     for (int i = 0; i < 4; ++i) {
         const int x = 12 + i * 76;
