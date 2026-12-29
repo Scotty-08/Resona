@@ -6,10 +6,6 @@
 #include <LovyanGFX.hpp>
 
 namespace spectrum_view {
-// Allocate the off-screen frame buffer and draw the fixed title.
-bool begin(lgfx::LGFX_Device& screen);
-// Draw one frame off-screen, then send it to the panel.
-void update(uint32_t timeMs);
-// Print frame rate and timing measured since the previous call.
-void printStats(Print& output);
+// Draw the spectrum into a cleared frame. seconds is the time since last frame.
+void draw(lgfx::LGFX_Sprite& frame, uint32_t timeMs, float seconds);
 }

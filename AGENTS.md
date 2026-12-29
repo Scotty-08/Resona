@@ -112,3 +112,10 @@ by the user. At 20 MHz SPI: 18.5-18.7 frames/s, draw about 0.5 ms, push
 51.2 ms; internal heap free about 237 KB. No audio input yet.
 At 40 MHz (current): 29.7-30.0 frames/s (code limit 30), push 25.6 ms, and the
 user saw no glitches in a short observation.
+
+## View modes (branch feature/view-modes)
+
+The BOOT button (GPIO0, debounced in button.cpp) switches between spectrum and
+waveform views. view_manager.cpp owns the sprite and calls the active view. Both
+data sources are still SIMULATED. User verified switching on the board.
+Spectrum measured 29.7 frames/s; waveform frame rate was not measured.

@@ -1,8 +1,9 @@
 #include <Arduino.h>
+#include "button.h"
 #include "diagnostics.h"
 #include "display.h"
 #include "psram_check.h"
-#include "spectrum_view.h"
+#include "view_manager.h"
 
 namespace {
 constexpr uint32_t kReportIntervalMs = 5000;
@@ -13,16 +14,17 @@ uint32_t lastFrameMs = 0;
 void report() {
     diagnostics::printReport(Serial);
     display::printResult(Serial);
-    spectrum_view::printStats(Serial);
+    view_manager::printStats(Serial);
 }
 }
 
 void setup() {
     Serial.begin(115200);
+    button::begin();
     delay(1000);
     psram_check::run(Serial);
     if (display::begin()) {
-        spectrum_view::begin(display::device());
+        view_manager::begin(display::device());
     }
     report();
     lastReportMs = millis();
@@ -31,9 +33,12 @@ void setup() {
 void loop() {
     // Timestamp comparisons let both jobs run without one long delay blocking.
     const uint32_t now = millis();
+    if (button::wasPressed(now)) {
+        view_manager::next(Serial);
+    }
     if (now - lastFrameMs >= kFrameIntervalMs) {
         lastFrameMs = now;
-        spectrum_view::update(now);
+        view_manager::update(now);
     }
     if (now - lastReportMs >= kReportIntervalMs) {
         lastReportMs = now;
