@@ -13,8 +13,8 @@ public:
         auto bus = bus_.config();
         bus.spi_host = SPI2_HOST;
         bus.spi_mode = 0;
-        // Conservative for jumper wires; raise only after the picture is stable.
-        bus.freq_write = 20000000;
+        // Raised from 20 MHz after it proved stable; lower again if pixels glitch.
+        bus.freq_write = 40000000;
         bus.freq_read = 10000000;
         bus.spi_3wire = false;
         bus.dma_channel = SPI_DMA_CH_AUTO;

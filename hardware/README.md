@@ -61,4 +61,5 @@ default SPI pins on ESP32-S3. VCC uses 3V3 because the state of jumper J1
 
 Verified: pixel read-back returned 252,0,0 for a red write, and the user
 confirmed bar colors on the physical screen after a software color-type fix.
-SPI write clock is 20 MHz, read clock 10 MHz. Higher speeds are untested.
+SPI write clock is 40 MHz (raised from 20 MHz), read clock 10 MHz. No glitches
+were seen on screen in a short observation. Higher speeds are untested.

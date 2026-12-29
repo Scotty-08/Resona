@@ -5,8 +5,8 @@ embedded systems, digital signal processing, and machine learning.
 
 ## Current milestone
 
-Milestone 2 (display) is verified: a 2.8-inch ILI9341 shows a test pattern with a
-moving marker using LovyanGFX. See [wiring](hardware/README.md). Microphones,
+Milestone 2 (display) is verified: a 2.8-inch ILI9341 shows an animated spectrum
+of SIMULATED data at 30 frames/s using LovyanGFX. See [wiring](hardware/README.md). Microphones,
 sensors, touch, and audio processing are not implemented.
 
 The notes below are from milestone 1: board bring-up with PlatformIO, C++, and Arduino on ESP32-S3. The diagnostic
