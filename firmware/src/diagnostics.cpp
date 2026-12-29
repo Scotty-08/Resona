@@ -1,4 +1,5 @@
 #include "diagnostics.h"
+#include "psram_check.h"
 
 #include <esp_heap_caps.h>
 #include <esp32-hal-psram.h>
@@ -40,8 +41,9 @@ void printReport(Print& output) {
     printBytes(output, "PSRAM usable total: ", ESP.getPsramSize());
     printBytes(output, "PSRAM free: ", ESP.getFreePsram());
     if (!psramFound()) {
-        output.println("PSRAM is disabled in this baseline; physical presence is unconfirmed.");
+        output.println("PSRAM initialization failed; check the memory configuration and boot log.");
     }
+    psram_check::printResult(output);
     output.println("=== Report complete; repeats every 5 seconds ===");
 }
 }
