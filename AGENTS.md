@@ -102,3 +102,13 @@ uint32_t as 24-bit RGB888, which caused wrong bar colors in the first test.
 Milestone 1's cold start with PSRAM enabled passed once, with the display wired.
 This supersedes the Milestone 1 restrictions and outstanding cold-start note above.
 Microphone and distance sensor headers are still unsoldered.
+
+## Spectrum animation (branch feature/spectrum-animation)
+
+firmware/src/spectrum_source.cpp produces SIMULATED band levels;
+spectrum_view.cpp smooths and draws them through a 320x200 16-bit sprite in
+internal RAM. This replaces the static display test pattern. Verified on screen
+by the user. At 20 MHz SPI: 18.5-18.7 frames/s, draw about 0.5 ms, push
+51.2 ms; internal heap free about 237 KB. No audio input yet.
+At 40 MHz (current): 29.7-30.0 frames/s (code limit 30), push 25.6 ms, and the
+user saw no glitches in a short observation.
