@@ -1,0 +1,33 @@
+# PlatformIO and editor-generated local state
+.pio/
+artifacts/
+tools/bootloader/bootloader_components/
+tools/bootloader/sdkconfig.*
+!tools/bootloader/sdkconfig.defaults
+.vscode/
+*.code-workspace
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local secrets and OS files
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
+
+# Generated recordings/models: retain documentation and placeholders.
+machine-learning/datasets/**
+!machine-learning/datasets/**/
+!machine-learning/datasets/**/*.md
+!machine-learning/datasets/**/.gitkeep
+machine-learning/models/**
+!machine-learning/models/**/
+!machine-learning/models/**/*.md
+!machine-learning/models/**/.gitkeep
