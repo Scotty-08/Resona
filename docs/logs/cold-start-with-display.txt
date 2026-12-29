@@ -1,0 +1,40 @@
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 13814
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 397756 bytes
+Internal heap free: 373100 bytes
+Internal heap minimum free since boot: 367952 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: yes
+PSRAM usable total: 8386279 bytes
+PSRAM free: 8386035 bytes
+PSRAM startup test: PASS - 6 MiB, 4 patterns; allocation freed
+=== Report complete; repeats every 5 seconds ===
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 18866
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 397756 bytes
+Internal heap free: 373100 bytes
+Internal heap minimum free since boot: 367952 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: yes
+PSRAM usable total: 8386279 bytes
+PSRAM free: 8386035 bytes
+PSRAM startup test: PASS - 6 MiB, 4 patterns; allocation freed
+=== Report complete; repeats every 5 seconds ===

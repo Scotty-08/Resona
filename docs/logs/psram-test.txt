@@ -1,0 +1,118 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x16f0
+load:0x403c9700,len:0xbd4
+load:0x403cc700,len:0x2fc0
+entry 0x403c9954
+I (24) boot: ESP-IDF 4.4.7 2nd stage bootloader
+I (24) boot: compile time 21:31:46
+I (25) boot: Multicore bootloader
+I (26) boot: chip revision: v0.2
+I (30) boot.esp32s3: Boot SPI Speed : 80MHz
+I (35) boot.esp32s3: SPI Mode       : DIO
+I (40) boot.esp32s3: SPI Flash Size : 4MB
+I (45) boot: Enabling RNG early entropy source...
+I (50) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00005000
+I (68) boot:  1 otadata          OTA data         01 00 0000e000 00002000
+I (76) boot:  2 app0             OTA app          00 10 00010000 00140000
+I (83) boot:  3 app1             OTA app          00 11 00150000 00140000
+I (91) boot:  4 spiffs           Unknown data     01 82 00290000 00160000
+I (98) boot:  5 coredump         Unknown data     01 03 003f0000 00010000
+I (106) boot: End of partition table
+I (110) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0d3e0h ( 54240) map
+I (128) esp_image: segment 1: paddr=0001d408 vaddr=3fc92040 size=02c10h ( 11280) load
+I (131) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=23994h (145812) map
+I (161) esp_image: segment 3: paddr=000439bc vaddr=3fc94c50 size=00854h (  2132) load
+I (162) esp_image: segment 4: paddr=00044218 vaddr=40374000 size=0e03ch ( 57404) load
+I (185) boot: Loaded app from partition at offset 0x10000
+I (186) boot: Disabling RNG early entropy source...
+PSRAM check: testing 6 MiB, four write/read passes...
+PSRAM pass 1/4: PASS
+PSRAM pass 2/4: PASS
+PSRAM pass 3/4: PASS
+PSRAM pass 4/4: PASS
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 3710
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 397756 bytes
+Internal heap free: 373100 bytes
+Internal heap minimum free since boot: 367952 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: yes
+PSRAM usable total: 8386279 bytes
+PSRAM free: 8386035 bytes
+PSRAM startup test: PASS - 6 MiB, 4 patterns; allocation freed
+=== Report complete; repeats every 5 seconds ===
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 8762
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 397756 bytes
+Internal heap free: 373100 bytes
+Internal heap minimum free since boot: 367952 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: yes
+PSRAM usable total: 8386279 bytes
+PSRAM free: 8386035 bytes
+PSRAM startup test: PASS - 6 MiB, 4 patterns; allocation freed
+=== Report complete; repeats every 5 seconds ===
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 13814
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 397756 bytes
+Internal heap free: 373100 bytes
+Internal heap minimum free since boot: 367952 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: yes
+PSRAM usable total: 8386279 bytes
+PSRAM free: 8386035 bytes
+PSRAM startup test: PASS - 6 MiB, 4 patterns; allocation freed
+=== Report complete; repeats every 5 seconds ===
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 18866
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 397756 bytes
+Internal heap free: 373100 bytes
+Internal heap minimum free since boot: 367952 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: yes
+PSRAM usable total: 8386279 bytes
+PSRAM free: 8386035 bytes
+PSRAM startup test: PASS - 6 MiB, 4 patterns; allocation freed
+=== Report complete; repeats every 5 seconds ===

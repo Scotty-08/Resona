@@ -1,0 +1,113 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x16f0
+load:0x403c9700,len:0xbd4
+load:0x403cc700,len:0x2fc0
+entry 0x403c9954
+I (24) boot: ESP-IDF 4.4.7 2nd stage bootloader
+I (24) boot: compile time 21:31:46
+I (25) boot: Multicore bootloader
+I (26) boot: chip revision: v0.2
+I (30) boot.esp32s3: Boot SPI Speed : 80MHz
+I (35) boot.esp32s3: SPI Mode       : DIO
+I (40) boot.esp32s3: SPI Flash Size : 4MB
+I (45) boot: Enabling RNG early entropy source...
+I (50) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00005000
+I (68) boot:  1 otadata          OTA data         01 00 0000e000 00002000
+I (76) boot:  2 app0             OTA app          00 10 00010000 00140000
+I (83) boot:  3 app1             OTA app          00 11 00150000 00140000
+I (91) boot:  4 spiffs           Unknown data     01 82 00290000 00160000
+I (98) boot:  5 coredump         Unknown data     01 03 003f0000 00010000
+I (106) boot: End of partition table
+I (110) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0d1b0h ( 53680) map
+I (128) esp_image: segment 1: paddr=0001d1d8 vaddr=3fc91550 size=02e40h ( 11840) load
+I (131) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=23610h (144912) map
+I (161) esp_image: segment 3: paddr=00043638 vaddr=3fc94390 size=00590h (  1424) load
+I (162) esp_image: segment 4: paddr=00043bd0 vaddr=40374000 size=0d54ch ( 54604) load
+I (184) boot: Loaded app from partition at offset 0x10000
+I (185) boot: Disabling RNG early entropy source...
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 1211
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 400748 bytes
+Internal heap free: 375884 bytes
+Internal heap minimum free since boot: 370736 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: no
+PSRAM usable total: 0 bytes
+PSRAM free: 0 bytes
+PSRAM is disabled in this baseline; physical presence is unconfirmed.
+=== Report complete; repeats every 5 seconds ===
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 6263
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 400748 bytes
+Internal heap free: 375884 bytes
+Internal heap minimum free since boot: 370736 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: no
+PSRAM usable total: 0 bytes
+PSRAM free: 0 bytes
+PSRAM is disabled in this baseline; physical presence is unconfirmed.
+=== Report complete; repeats every 5 seconds ===
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 11315
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 400748 bytes
+Internal heap free: 375884 bytes
+Internal heap minimum free since boot: 370736 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: no
+PSRAM usable total: 0 bytes
+PSRAM free: 0 bytes
+PSRAM is disabled in this baseline; physical presence is unconfirmed.
+=== Report complete; repeats every 5 seconds ===
+
+=== Resona | ESP32-S3 diagnostics ===
+Uptime (ms): 16367
+Chip model: ESP32-S3
+Chip revision: 0
+CPU cores: 2
+CPU frequency (MHz): 240
+ESP-IDF SDK: v4.4.7-dirty
+Detected flash size: 16777216 bytes
+Flash clock (Hz): 80000000
+Build flash layout: provisional 4 MB, DIO, 80 MHz
+Internal heap total: 400748 bytes
+Internal heap free: 375884 bytes
+Internal heap minimum free since boot: 370736 bytes
+Largest free internal 8-bit block: 335860 bytes
+PSRAM initialized: no
+PSRAM usable total: 0 bytes
+PSRAM free: 0 bytes
+PSRAM is disabled in this baseline; physical presence is unconfirmed.
+=== Report complete; repeats every 5 seconds ===
