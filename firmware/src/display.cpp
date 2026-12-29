@@ -1,8 +1,6 @@
 #include "display.h"
 #include "display_pins.h"
 
-#define LGFX_USE_V1
-#include <LovyanGFX.hpp>
 
 namespace {
 // LovyanGFX describes hardware as two objects: the SPI bus and the panel on it.
@@ -43,11 +41,6 @@ bool initialized = false;
 uint8_t readBack[3] = {0, 0, 0};
 bool readBackMatches = false;
 
-constexpr int kMarkerSize = 16;
-constexpr int kMarkerY = 200;
-int markerX = 8;
-int markerStep = 3;
-
 // Write a known color and read it from panel memory. This exercises MISO too,
 // so a mismatch can mean a bad MISO wire even when the picture looks correct.
 void checkReadBack() {
@@ -58,45 +51,19 @@ void checkReadBack() {
     readBack[2] = pixel.B8();
     readBackMatches = readBack[0] > 200 && readBack[1] < 60 && readBack[2] < 60;
 }
-
-void drawTestPattern() {
-    screen.fillScreen(TFT_BLACK);
-    screen.drawRect(0, 0, screen.width(), screen.height(), TFT_WHITE);
-    screen.setTextColor(TFT_WHITE);
-    screen.setTextSize(3);
-    screen.drawString("Resona", 12, 12);
-    screen.setTextSize(1);
-    screen.drawString("Top-left text. Each bar should match its label.", 12, 44);
-
-    const char* names[] = {"RED", "GREEN", "BLUE", "WHITE"};
-    // uint16_t matters: LovyanGFX reads uint32_t as 24-bit color, not RGB565.
-    const uint16_t colors[] = {TFT_RED, TFT_GREEN, TFT_BLUE, TFT_WHITE};
-    screen.setTextSize(2);
-    for (int i = 0; i < 4; ++i) {
-        const int x = 12 + i * 76;
-        screen.fillRect(x, 70, 68, 90, colors[i]);
-        screen.drawString(names[i], x + 4, 168);
-    }
-}
 }
 
 namespace display {
-void begin() {
+bool begin() {
     initialized = screen.init();
-    if (!initialized) return;
+    if (!initialized) return false;
     screen.setRotation(1);  // Landscape, 320x240.
     checkReadBack();
-    drawTestPattern();
+    return true;
 }
 
-void update() {
-    if (!initialized) return;
-    screen.fillRect(markerX, kMarkerY, kMarkerSize, kMarkerSize, TFT_BLACK);
-    markerX += markerStep;
-    if (markerX <= 4 || markerX >= screen.width() - kMarkerSize - 4) {
-        markerStep = -markerStep;
-    }
-    screen.fillRect(markerX, kMarkerY, kMarkerSize, kMarkerSize, TFT_YELLOW);
+lgfx::LGFX_Device& device() {
+    return screen;
 }
 
 void printResult(Print& output) {
