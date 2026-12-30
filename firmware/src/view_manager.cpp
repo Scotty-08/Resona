@@ -8,7 +8,7 @@ constexpr int kHeight = 200;
 constexpr int kTop = 40;  // Screen row where the frame buffer is placed.
 
 enum class View { Spectrum, Waveform };
-View view = View::Spectrum;
+View view = View::Waveform;
 
 lgfx::LGFX_Device* panel = nullptr;
 lgfx::LGFX_Sprite frame;
@@ -29,7 +29,8 @@ void drawTitle() {
     panel->drawString("Resona", 8, 8);
     panel->setTextSize(1);
     panel->drawString(viewName(), 130, 12);
-    panel->drawString("SIMULATED DATA", 228, 12);
+    // Only the waveform uses the microphone so far.
+    panel->drawString(view == View::Waveform ? "LIVE MIC" : "SIMULATED DATA", 228, 12);
 }
 
 void resetStats() {
@@ -69,7 +70,7 @@ void update(uint32_t timeMs) {
     if (view == View::Spectrum) {
         spectrum_view::draw(frame, timeMs, seconds);
     } else {
-        waveform_view::draw(frame, timeMs);
+        waveform_view::draw(frame);
     }
     const uint32_t drawn = micros();
     frame.pushSprite(panel, 0, kTop);

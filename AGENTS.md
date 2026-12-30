@@ -119,3 +119,17 @@ The BOOT button (GPIO0, debounced in button.cpp) switches between spectrum and
 waveform views. view_manager.cpp owns the sprite and calls the active view. Both
 data sources are still SIMULATED. User verified switching on the board.
 Spectrum measured 29.7 frames/s; waveform frame rate was not measured.
+
+## Connection decision
+
+The user wants wireless media control (for example skipping Spotify tracks by
+gesture). Plan Bluetooth LE HID instead of the originally listed USB HID. USB
+still supplies power and programming. ESP32-S3 has no Bluetooth Classic, so it
+cannot receive Bluetooth audio; visualization uses the microphone. Not built.
+
+## Microphone (verified 2026-12-30)
+
+microphone.cpp captures the INMP441 at 32 kHz with the ESP-IDF 4.4 I2S driver
+(wiring in hardware/README.md). The waveform view shows live audio and the user
+confirmed it reacts to whistles and claps. Quiet-room readings were rms about
+20k-25k of 24-bit full scale in the quietest captures. Spectrum is still simulated.

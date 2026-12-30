@@ -6,5 +6,6 @@
 #include <LovyanGFX.hpp>
 
 namespace waveform_view {
-void draw(lgfx::LGFX_Sprite& frame, uint32_t timeMs);
+// Draw the newest microphone samples.
+void draw(lgfx::LGFX_Sprite& frame);
 }
