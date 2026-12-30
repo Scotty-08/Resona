@@ -5,9 +5,10 @@ embedded systems, digital signal processing, and machine learning.
 
 ## Current milestone
 
-Milestone 2 (display) is verified: a 2.8-inch ILI9341 shows an animated spectrum
-of SIMULATED data at 30 frames/s using LovyanGFX. See [wiring](hardware/README.md). Microphones,
-sensors, touch, and audio processing are not implemented.
+Live audio visualization works: an INMP441 microphone feeds an FFT spectrum
+(20 bars, peak frequency, bass detection) and a waveform view at about 30
+frames/s, switched with the BOOT button. See [wiring](hardware/README.md).
+Touch, gestures, machine learning and media control are not implemented.
 
 The notes below are from milestone 1: board bring-up with PlatformIO, C++, and Arduino on ESP32-S3. The diagnostic
 firmware reports chip identity, detected flash capacity, internal heap statistics,
@@ -87,4 +88,4 @@ are pinned to PlatformIO Espressif32 6.12.0; PlatformIO downloads LovyanGFX 1.3.
 
 An optional desktop companion can follow. Future gesture targets include swipes,
 raise/lower, hover, double wave, and background movement; feasibility depends on
-sensor placement and recorded evidence. Milestones 3 onward are not implemented yet.
+sensor placement and recorded evidence. Audio capture and FFT from milestone 3 are done; later items are not implemented.

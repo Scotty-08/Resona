@@ -4,6 +4,7 @@
 #include "display.h"
 #include "microphone.h"
 #include "psram_check.h"
+#include "spectrum_source.h"
 #include "view_manager.h"
 
 namespace {
@@ -17,6 +18,7 @@ void report() {
     display::printResult(Serial);
     view_manager::printStats(Serial);
     microphone::printStats(Serial);
+    spectrum_source::printResult(Serial);
 }
 }
 
@@ -29,6 +31,7 @@ void setup() {
         view_manager::begin(display::device());
     }
     microphone::begin();
+    spectrum_source::begin();
     report();
     lastReportMs = millis();
 }

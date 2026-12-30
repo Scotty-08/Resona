@@ -48,3 +48,23 @@ Problems hit during bring-up, how they were narrowed down, and what fixed them.
 After an unplug/replug with PSRAM enabled and the display wired, the board
 booted and passed its tests. One observation, not a reliability test.
 [Capture](logs/cold-start-with-display.txt).
+
+## 5. Waveform looked noisy in a quiet room
+
+- **Symptom:** the live line fluctuated heavily, flattened right after a clap,
+  then became noisy again.
+- **Cause:** automatic gain could zoom until a level of 30,000 filled the
+  screen, but quiet-room peaks measured 65,000 to 110,000.
+- **Fix:** raise the minimum scale to 400,000 and slow the gain recovery.
+
+## 6. FFT spectrum barely responded
+
+- **Symptom:** nothing visible on the live spectrum at normal volume, although
+  the 1000 Hz self-test passed and the screen was updating.
+- **Narrowing down:** printing the maximum level of each bar showed quiet-room
+  levels from about -53 dB (lowest) to -91 dB (highest), against one shared
+  display floor of -70 dB.
+- **Fix:** a floor per bar, about 5 dB above the measured background, with a
+  40 dB range. Confirmed with 100 Hz and 1000 Hz test tones.
+- **Also fixed:** the peak estimate could go negative when the chosen bin was
+  not a local maximum, so the interpolation is now limited to half a bin.

@@ -133,3 +133,14 @@ microphone.cpp captures the INMP441 at 32 kHz with the ESP-IDF 4.4 I2S driver
 (wiring in hardware/README.md). The waveform view shows live audio and the user
 confirmed it reacts to whistles and claps. Quiet-room readings were rms about
 20k-25k of 24-bit full scale in the quietest captures. Spectrum is still simulated.
+
+## FFT spectrum (verified 2026-12-30)
+
+spectrum_source.cpp applies a Hann window and a 1024-point radix-2 FFT (fft.cpp)
+to 32 kHz mic samples, giving 20 log-spaced bars (60 Hz-15 kHz), peak frequency
+and bass-hit detection. The spectrum is now live and is the startup view.
+Self-test with a generated 1000 Hz tone reads 1000.0 Hz. The user confirmed
+100 Hz and 1000 Hz test tones light the expected bars; BASS detection has not
+been explicitly confirmed. About 30 frames/s. Per-bar floors are constants
+measured in one room; a noise calibration feature is a future improvement.
+This supersedes earlier notes that the spectrum is simulated.
