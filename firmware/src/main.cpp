@@ -2,6 +2,7 @@
 #include "button.h"
 #include "diagnostics.h"
 #include "display.h"
+#include "microphone.h"
 #include "psram_check.h"
 #include "view_manager.h"
 
@@ -15,6 +16,7 @@ void report() {
     diagnostics::printReport(Serial);
     display::printResult(Serial);
     view_manager::printStats(Serial);
+    microphone::printStats(Serial);
 }
 }
 
@@ -26,12 +28,14 @@ void setup() {
     if (display::begin()) {
         view_manager::begin(display::device());
     }
+    microphone::begin();
     report();
     lastReportMs = millis();
 }
 
 void loop() {
     // Timestamp comparisons let both jobs run without one long delay blocking.
+    microphone::poll();
     const uint32_t now = millis();
     if (button::wasPressed(now)) {
         view_manager::next(Serial);

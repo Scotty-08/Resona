@@ -63,3 +63,19 @@ Verified: pixel read-back returned 252,0,0 for a red write, and the user
 confirmed bar colors on the physical screen after a software color-type fix.
 SPI write clock is 40 MHz (raised from 20 MHz), read clock 10 MHz. No glitches
 were seen on screen in a short observation. Higher speeds are untested.
+
+## Microphone wiring (verified 2026-12-30)
+
+INMP441 module with soldered headers. Display VCC, display LED and mic VDD now
+share the breadboard + rail, fed by one ESP32 3V3 pin.
+
+| Mic pin | ESP32-S3 pin |
+|---|---|
+| VDD | 3V3 (via rail) |
+| GND | GND |
+| L/R | GND |
+| SCK | GPIO4 |
+| WS | GPIO5 |
+| SD | GPIO6 |
+
+Two VL53L0X sensors are soldered but not wired.
