@@ -14,6 +14,8 @@ constexpr float kPeakFallPerSecond = 0.5f;
 
 float bars[kBandCount] = {};
 float peaks[kBandCount] = {};
+float bassHoldSeconds = 0.0f;
+
 // Bars rise immediately but fall gradually, which is easier to watch.
 void smooth(const float (&levels)[kBandCount], float seconds) {
     for (int i = 0; i < kBandCount; ++i) {
@@ -37,10 +39,25 @@ void drawBars(lgfx::LGFX_Sprite& frame) {
 }
 
 namespace spectrum_view {
-void draw(lgfx::LGFX_Sprite& frame, uint32_t timeMs, float seconds) {
-    float levels[kBandCount];
-    spectrum_source::read(timeMs, levels);
-    smooth(levels, seconds);
+void draw(lgfx::LGFX_Sprite& frame, float seconds) {
+    spectrum_source::Analysis analysis;
+    spectrum_source::read(analysis);
+    smooth(analysis.levels, seconds);
     drawBars(frame);
+
+    frame.setTextSize(1);
+    frame.setTextColor(TFT_WHITE);
+    frame.setCursor(4, 4);
+    if (analysis.peakHz > 0.0f) {
+        frame.printf("Peak: %.0f Hz", analysis.peakHz);
+    } else {
+        frame.print("Peak: --");
+    }
+    // Keep the label up briefly so a short hit is readable.
+    bassHoldSeconds = analysis.bass ? 0.15f : bassHoldSeconds - seconds;
+    if (bassHoldSeconds > 0.0f) {
+        frame.setTextColor(TFT_YELLOW);
+        frame.drawString("BASS", 290, 4);
+    }
 }
 }
